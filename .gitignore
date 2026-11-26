@@ -1,0 +1,38 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+/desktop/
+src/desktop/bin/
+src/desktop/obj/
+
+# Runtime Databases, Locks & Data
+data/
+data-load/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.lock
+
+# Environment & Local Config
+.env
+.env.local
+.env.*.local
+kiosk-server.txt
+server-control.json
+
+# Logs & PIDs
+*.log
+*.pid
+npm-debug.log*
+
+# Temporary & OS Files
+.DS_Store
+Thumbs.db
+scratch_*
+loadtest-*.json
+loadtest-output/
+.load-server.log
+.load-run.log

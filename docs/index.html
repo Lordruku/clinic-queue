@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ClinicQueue — Electronic Clinic Queue Management System</title>
+  <meta name="description" content="Production single-process electronic queue management system for clinics built with Fastify 5, React 19, TypeScript, SQLite WAL, WebSocket, and native EN / zh-HK / RU localization." />
+  <link rel="canonical" href="https://lordruku.github.io/clinic-queue/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230284c7'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='system-ui,sans-serif' font-size='32' font-weight='800' fill='%23fff'%3ECQ%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ClinicQueue — Real-Time Electronic Clinic Queue System" />
+  <meta property="og:description" content="Single-process Fastify 5 + SQLite WAL + WebSocket queue engine with 5 browser panels, anti-starvation priority scheduling, silent thermal printing, and EN / zh-HK / RU i18n." />
+  <meta property="og:url" content="https://lordruku.github.io/clinic-queue/" />
+  <meta property="og:image" content="https://lordruku.github.io/clinic-queue/assets/03-display-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ClinicQueue — Electronic Clinic Queue Management System" />
+  <meta name="twitter:description" content="Single-process Fastify 5 + React 19 + SQLite WAL + WebSocket queue system with 5 live panels and EN / zh-HK / RU localization." />
+  <meta name="twitter:image" content="https://lordruku.github.io/clinic-queue/assets/03-display-en.png" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "ClinicQueue",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Windows, Linux, macOS",
+      "softwareVersion": "1.0.5",
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://lordruku.github.io/clinic-queue/",
+      "codeRepository": "https://github.com/Lordruku/clinic-queue",
+      "programmingLanguage": ["TypeScript", "JavaScript", "C#"],
+      "description": "Single-process electronic clinic queue management system built with Fastify 5, React 19, TypeScript, SQLite WAL, WebSocket, and EN / zh-HK / RU localization.",
+      "author": {
+        "@type": "Person",
+        "name": "Dmitrii Alekhin",
+        "email": "mailto:DmitryAlekhinUS@gmail.com"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#content" class="skip-link visually-hidden" data-i18n="skipLink">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">CQ</span>
+        <span>ClinicQueue</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#gallery" data-i18n="navGallery">Live Panels</a>
+        <a href="#architecture" data-i18n="navArchitecture">Architecture</a>
+        <a href="#quickstart" data-i18n="navQuickstart">Quick Start</a>
+        <a href="#author" data-i18n="navAuthor">Author</a>
+      </nav>
+      <div class="lang-group" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh-HK" aria-pressed="false">繁體中文</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section id="top" class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span aria-hidden="true">●</span>
+            <span data-i18n="eyebrow">Deployed in Daily Outpatient Clinic Operations · EN / 繁體中文 (HK) / RU</span>
+          </div>
+          <h1 data-i18n="heroTitle">Real-Time Electronic Queue Engine for High-Throughput Clinics</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Single-process Fastify 5 + SQLite WAL + WebSocket architecture powering 5 live browser panels, anti-starvation priority scheduling, silent thermal receipt printing, and native Hong Kong Traditional Chinese localization.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#gallery" data-i18n="ctaGallery">Explore 5 Live Panels</a>
+            <a class="btn" href="https://github.com/Lordruku/clinic-queue" target="_blank" rel="noopener noreferrer" data-i18n="ctaRepo">View Source on GitHub</a>
+          </div>
+          <ul class="stack-pills" aria-label="Technology stack">
+            <li>Node.js 22+</li>
+            <li>Fastify 5</li>
+            <li>React 19 + Vite</li>
+            <li>TypeScript 5.9</li>
+            <li>SQLite WAL (ACID)</li>
+            <li>WebSocket Replay</li>
+            <li>C# .NET 8 WebView2</li>
+            <li>EN · 繁體中文 · RU</li>
+          </ul>
+        </div>
+
+        <aside class="kpi-card" aria-label="Production impact metrics">
+          <h2 data-i18n="kpiTitle">Measured Production Impact</h2>
+          <p class="kpi-sub" data-i18n="kpiSub">Real-world clinical deployment results &amp; automated load verification.</p>
+          <div class="kpi-grid">
+            <div class="kpi-item">
+              <span class="kpi-val is-impact" data-i18n="kpi1Val">-50%</span>
+              <span class="kpi-label" data-i18n="kpi1Label">Patient Wait Time</span>
+              <span class="kpi-delta" data-i18n="kpi1Delta">30 min → 15 min average</span>
+            </div>
+            <div class="kpi-item">
+              <span class="kpi-val is-impact" data-i18n="kpi2Val">-40%</span>
+              <span class="kpi-label" data-i18n="kpi2Label">Window Service Time</span>
+              <span class="kpi-delta" data-i18n="kpi2Delta">5 min → 3 min average</span>
+            </div>
+            <div class="kpi-item">
+              <span class="kpi-val" data-i18n="kpi3Val">60 / 60</span>
+              <span class="kpi-label" data-i18n="kpi3Label">Automated Tests Passing</span>
+              <span class="kpi-delta" data-i18n="kpi3Delta">Unit, HTTP, WS &amp; SQLite race</span>
+            </div>
+            <div class="kpi-item">
+              <span class="kpi-val" data-i18n="kpi4Val">0</span>
+              <span class="kpi-label" data-i18n="kpi4Label">Duplicate Tickets (300 Burst)</span>
+              <span class="kpi-delta" data-i18n="kpi4Delta">ACID BEGIN IMMEDIATE + Idempotency</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="galleryTitle">Interactive Panel Gallery</h2>
+          <p data-i18n="gallerySub">Real screenshots captured directly from the running application — including native Hong Kong Traditional Chinese (zh-HK) mode.</p>
+        </div>
+
+        <div class="gallery-tabs">
+          <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Application panel screenshots">
+            <button type="button" role="tab" id="tab-display-en" aria-selected="true" focusgroupstart data-i18n="tabDisplayEn">TV Display (EN)</button>
+            <button type="button" role="tab" id="tab-display-hk" aria-selected="false" data-i18n="tabDisplayHk">TV Display (繁體中文)</button>
+            <button type="button" role="tab" id="tab-kiosk-en" aria-selected="false" data-i18n="tabKioskEn">Visitor Kiosk (EN)</button>
+            <button type="button" role="tab" id="tab-kiosk-hk" aria-selected="false" data-i18n="tabKioskHk">Visitor Kiosk (繁體中文)</button>
+            <button type="button" role="tab" id="tab-operator" aria-selected="false" data-i18n="tabOperator">Operator Console</button>
+            <button type="button" role="tab" id="tab-admin-tree" aria-selected="false" data-i18n="tabAdminTree">Reason Tree Builder</button>
+            <button type="button" role="tab" id="tab-admin-stats" aria-selected="false" data-i18n="tabAdminStats">Clinic Analytics</button>
+            <button type="button" role="tab" id="tab-desk" aria-selected="false" data-i18n="tabDesk">Reception Desk</button>
+          </div>
+
+          <div class="tab-panels">
+            <div role="tabpanel" aria-labelledby="tab-display-en" tabindex="0">
+              <div class="panel-inner">
+                <figure class="panel-figure">
+                  <div class="shot-frame is-wide">
+                    <img src="assets/03-display-en.png" alt="ClinicQueue Public TV Display showing Window 1 serving ticket LR-002, Window 2 calling LB-002, and 10 waiting tickets in English." width="1440" height="810" fetchpriority="high" />
+                  </div>
+                  <figcaption class="panel-caption">
+                    <div class="panel-caption-head">
+                      <span class="route-badge">/display?lang=en</span>
+                    </div>
+                    <h3 data-i18n="capDisplayEnTitle">Public Lobby TV Display — Flow Layout</h3>
+                    <p data-i18n="capDisplayEnDesc">Dual active call cards differentiate "In Service" vs "Now Calling", paired with a "Get Ready" preview strip, waiting grid, Web Audio chime, tri-lingual Web Speech API announcements, and 7 switchable layouts.</p>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-display-hk" hidden="until-found">
+              <div class="panel-inner">
+                <figure class="panel-figure">
+                  <div class="shot-frame is-wide">
+                    <img src="assets/04-display-zh-hk.png" alt="ClinicQueue Public TV Display localized into Hong Kong Traditional Chinese showing 正在辦理 LR-002, 現正叫號 LB-002, and 輪候隊列." width="1440" height="810" fetchpriority="low" loading="lazy" />
+                  </div>
+                  <figcaption class="panel-caption">
+                    <div class="panel-caption-head">
+                      <span class="route-badge">/display?lang=zh-HK</span>
+                    </div>
+                    <h3 data-i18n="capDisplayHkTitle">Public Lobby TV Display — Native Hong Kong Localization (zh-HK)</h3>
+                    <p data-i18n="capDisplayHkDesc">One-click or URL (?lang=zh-HK) localization translates clinic titles, service windows, queue statuses, clock/date formatting, and Cantonese/HK speech announcements instantaneously.</p>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-kiosk-en" hidden="until-found">
+              <div class="panel-inner">
+                <figure class="panel-figure">
+                  <div class="shot-frame">
+                    <img src="assets/01-kiosk-en.png" alt="ClinicQueue Visitor Kiosk touchscreen displaying Medical Consultations and Express &amp; Certificates categories with EN, 繁體, and RU language switcher." width="1440" height="900" fetchpriority="low" loading="lazy" />
+                  </div>
+                  <figcaption class="panel-caption">
+                    <div class="panel-caption-head">
+                      <span class="route-badge">/kiosk?lang=en</span>
+                    </div>
+                    <h3 data-i18n="capKioskEnTitle">Touchscreen Visitor Kiosk — Branching Reason Tree</h3>
+                    <p data-i18n="capKioskEnDesc">High-contrast medical touchscreen built for rapid self-service check-in. Enforces anti-pinch-zoom guards, inactivity auto-reset, idempotent ticket issuance, and silent thermal receipt printing.</p>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-kiosk-hk" hidden="until-found">
+              <div class="panel-inner">
+                <figure class="panel-figure">
+                  <div class="shot-frame">
+                    <img src="assets/02-kiosk-zh-hk.png" alt="ClinicQueue Visitor Kiosk in Hong Kong Traditional Chinese displaying 初次診症檢查, 覆診預約, 抽血及化驗, and 一般查詢." width="1440" height="960" fetchpriority="low" loading="lazy" />
+                  </div>
+                  <figcaption class="panel-caption">
+                    <div class="panel-caption-head">
+                      <span class="route-badge">/kiosk?lang=zh-HK</span>
+                    </div>
+                    <h3 data-i18n="capKioskHkTitle">Visitor Kiosk — Hong Kong Traditional Chinese Service Menu</h3>
+                    <p data-i18n="capKioskHkDesc">Authentic Hong Kong medical terminology (初次診症檢查, 覆診預約, 抽血及化驗, 一般查詢) with dynamic breadcrumb navigation and localized 80mm/58mm thermal ticket printout.</p>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-operator" hidden="until-found">
+              <div class="panel-inner">
+                <figure class="panel-figure">
+                  <div class="shot-frame">
+                    <img src="assets/05-operator-en.png" alt="ClinicQueue Operator Console showing live shift statistics, continuous dispatch toggle, active ticket LR-002 controls, and waiting queue table." width="1440" height="960" fetchpriority="low" loading="lazy" />
+                  </div>
+                  <figcaption class="panel-caption">
+                    <div class="panel-caption-head">
+                      <span class="route-badge">/operator</span>
+                    </div>
+                    <h3 data-i18n="capOperatorTitle">Operator Console — Lease Control &amp; Continuous Flow</h3>
+                    <p data-i18n="capOperatorDesc">Session-bound exclusive window leases with 20s heartbeats, Enter-key continuous dispatch (atomic complete-and-call-next), live shift throughput KPIs, and FIFO-bypass audit prompts.</p>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-admin-tree" hidden="until-found">
+              <div class="panel-inner">
+                <figure class="panel-figure">
+                  <div class="shot-frame">
+                    <img src="assets/06-admin-tree-en.png" alt="ClinicQueue Admin Visit Reason Tree Builder editing Follow-Up Visit node with live kiosk touch tile preview." width="1440" height="900" fetchpriority="low" loading="lazy" />
+                  </div>
+                  <figcaption class="panel-caption">
+                    <div class="panel-caption-head">
+                      <span class="route-badge">/admin?section=reasons</span>
+                    </div>
+                    <h3 data-i18n="capAdminTreeTitle">Admin Control Center — Visual Reason Tree Builder</h3>
+                    <p data-i18n="capAdminTreeDesc">Create, reorder, reparent, or disable multi-level kiosk categories and service buttons with cycle protection, optimistic versioning, and an instant live touch-tile preview.</p>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-admin-stats" hidden="until-found">
+              <div class="panel-inner">
+                <figure class="panel-figure">
+                  <div class="shot-frame">
+                    <img src="assets/07-admin-analytics-en.png" alt="ClinicQueue Admin Clinic Analytics table displaying daily issued, served, no-show percentage, 15 minute average wait, and 3 minute average service time with CSV export." width="1440" height="860" fetchpriority="low" loading="lazy" />
+                  </div>
+                  <figcaption class="panel-caption">
+                    <div class="panel-caption-head">
+                      <span class="route-badge">/admin?section=stats</span>
+                    </div>
+                    <h3 data-i18n="capAdminStatsTitle">Clinic Throughput Analytics &amp; CSV Export</h3>
+                    <p data-i18n="capAdminStatsDesc">Tracks daily issued, served, no-show rate, average wait duration, and average window handling time across custom date ranges with one-click CSV export.</p>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-desk" hidden="until-found">
+              <div class="panel-inner">
+                <figure class="panel-figure">
+                  <div class="shot-frame">
+                    <img src="assets/08-desk-en.png" alt="ClinicQueue Reception Desk panel showing Priority Boost toggle, service selection buttons, and Last Issued Ticket MC-003." width="1440" height="960" fetchpriority="low" loading="lazy" />
+                  </div>
+                  <figcaption class="panel-caption">
+                    <div class="panel-caption-head">
+                      <span class="route-badge">/desk</span>
+                    </div>
+                    <h3 data-i18n="capDeskTitle">Reception Desk — Assisted Ticketing &amp; VIP Boost</h3>
+                    <p data-i18n="capDeskDesc">Dedicated staff console for walk-in assistance with capability-gated VIP priority (+10), server-side print job monitoring, and safe retry warnings preventing paper duplicates.</p>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="archTitle">Architecture &amp; Engineering Deep Dive</h2>
+          <p data-i18n="archSub">Designed for zero-ops local reliability inside clinic networks without external message brokers or cloud dependencies.</p>
+        </div>
+
+        <div class="arch-diagram-card">
+          <svg role="img" aria-labelledby="arch-svg-title" viewBox="0 0 980 270" xmlns="http://www.w3.org/2000/svg">
+            <title id="arch-svg-title">ClinicQueue single-process architecture connecting five browser panels to Fastify 5, WebSocket event bus, PrintService, and SQLite WAL database</title>
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <g fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="2">
+              <line x1="260" y1="70" x2="345" y2="95" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+              <line x1="260" y1="195" x2="345" y2="175" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+              <line x1="650" y1="135" x2="730" y2="135" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+            </g>
+
+            <!-- Left Column: 5 Browser Panels -->
+            <rect x="14" y="16" width="244" height="238" rx="14" fill="var(--surface-alt)" stroke="var(--border-strong)" stroke-width="1.5" />
+            <text x="32" y="44" fill="var(--ink)" font-size="14" font-weight="700" data-i18n="svgPanelsTitle">5 Real-Time Browser Panels</text>
+            <text x="32" y="64" fill="var(--muted)" font-size="11" data-i18n="svgPanelsSub">React 19 SPA · EN | 繁體中文 | RU</text>
+            <g font-size="12" font-weight="600" fill="var(--ink)">
+              <rect x="30" y="78" width="212" height="28" rx="7" fill="var(--surface)" stroke="var(--border)" />
+              <text x="42" y="96" data-i18n="svgPanelKiosk">/kiosk · Touch + Silent Print</text>
+              <rect x="30" y="112" width="212" height="28" rx="7" fill="var(--surface)" stroke="var(--border)" />
+              <text x="42" y="130" data-i18n="svgPanelDisplay">/display · Lobby TV + Voice</text>
+              <rect x="30" y="146" width="212" height="28" rx="7" fill="var(--surface)" stroke="var(--border)" />
+              <text x="42" y="164" data-i18n="svgPanelOp">/operator · Lease + Auto-Call</text>
+              <rect x="30" y="180" width="212" height="28" rx="7" fill="var(--surface)" stroke="var(--border)" />
+              <text x="42" y="198" data-i18n="svgPanelAdmin">/admin · Tree, Weights, CSV</text>
+              <rect x="30" y="214" width="212" height="28" rx="7" fill="var(--surface)" stroke="var(--border)" />
+              <text x="42" y="232" data-i18n="svgPanelDesk">/desk · Assisted + VIP (+10)</text>
+            </g>
+
+            <!-- Center Column: Single Node.js Process -->
+            <rect x="348" y="16" width="300" height="238" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8" />
+            <text x="366" y="44" fill="var(--ink)" font-size="14" font-weight="700" data-i18n="svgCoreTitle">Single Node.js Process (Fastify 5)</text>
+            <text x="366" y="64" fill="var(--muted)" font-size="11" data-i18n="svgCoreSub">Zero external Redis / Broker · Local LAN Ready</text>
+            <g font-size="12" font-weight="600" fill="var(--ink)">
+              <rect x="364" y="78" width="268" height="36" rx="8" fill="var(--surface)" stroke="var(--border)" />
+              <text x="376" y="100" data-i18n="svgCoreApi">REST API · CSRF · Idempotency-Key</text>
+              <rect x="364" y="122" width="268" height="36" rx="8" fill="var(--surface)" stroke="var(--border)" />
+              <text x="376" y="144" data-i18n="svgCoreSched">Weighted Priority + Aging Scheduler</text>
+              <rect x="364" y="166" width="268" height="36" rx="8" fill="var(--surface)" stroke="var(--border)" />
+              <text x="376" y="188" data-i18n="svgCoreWs">WebSocket Hub (lastEventId Replay)</text>
+              <rect x="364" y="210" width="268" height="32" rx="8" fill="var(--surface)" stroke="var(--border)" />
+              <text x="376" y="230" data-i18n="svgCorePrint">PrintService (Mock / System / ESC-POS)</text>
+            </g>
+
+            <!-- Right Column: SQLite WAL & Native Host -->
+            <rect x="734" y="16" width="232" height="142" rx="14" fill="var(--emerald-soft)" stroke="var(--emerald)" stroke-width="1.8" />
+            <text x="752" y="44" fill="var(--ink)" font-size="14" font-weight="700" data-i18n="svgDbTitle">SQLite WAL (ACID)</text>
+            <text x="752" y="68" fill="var(--ink-2)" font-size="12" data-i18n="svgDb1">• BEGIN IMMEDIATE locks</text>
+            <text x="752" y="88" fill="var(--ink-2)" font-size="12" data-i18n="svgDb2">• Partial UNIQUE window lock</text>
+            <text x="752" y="108" fill="var(--ink-2)" font-size="12" data-i18n="svgDb3">• Transactional events table</text>
+            <text x="752" y="128" fill="var(--ink-2)" font-size="12" data-i18n="svgDb4">• Daily counters &amp; audit trail</text>
+
+            <rect x="734" y="172" width="232" height="82" rx="14" fill="var(--surface-alt)" stroke="var(--border-strong)" stroke-width="1.5" />
+            <text x="752" y="198" fill="var(--ink)" font-size="13" font-weight="700" data-i18n="svgHostTitle">C# .NET 8 WebView2 Host</text>
+            <text x="752" y="218" fill="var(--ink-2)" font-size="11.5" data-i18n="svgHost1">Fullscreen Windows Kiosk Shell</text>
+            <text x="752" y="236" fill="var(--ink-2)" font-size="11.5" data-i18n="svgHost2">Native Portrait PrintAsync (80/58mm)</text>
+          </svg>
+        </div>
+
+        <div class="deep-grid">
+          <article class="deep-card">
+            <span class="deep-tag" data-i18n="deep1Tag">Scheduling Algorithm</span>
+            <h3 data-i18n="deep1Title">Weighted Priority + Anti-Starvation Aging</h3>
+            <div class="deep-body">
+              <p data-i18n="deep1P1">Short 3-minute certificate and lab pickups receive a higher service base_priority (+30) so quick visits never clog behind 30-minute check-ups, while waiting tickets earn +2 points per minute (capped at +50) to guarantee zero starvation.</p>
+              <pre class="formula-box"><code>score = ticket.priority
+      + service.base_priority
+      + MIN(50, wait_minutes * 2)</code></pre>
+            </div>
+          </article>
+
+          <article class="deep-card">
+            <span class="deep-tag" data-i18n="deep2Tag">Hardware &amp; Printing</span>
+            <h3 data-i18n="deep2Title">Silent Thermal Printing &amp; Orientation Fix</h3>
+            <div class="deep-body">
+              <p data-i18n="deep2P1">Solves Chromium blank 0×0 iframe bugs and landscape auto-rotation on short 80mm × 55mm rolls by rendering in a real-width iframe, measuring exact post-font DOM height (+2mm), locking Portrait in a native C# .NET 8 WebView2 host, and offering 3 paper-saving templates plus ruler calibration.</p>
+            </div>
+          </article>
+
+          <article class="deep-card">
+            <span class="deep-tag" data-i18n="deep3Tag">Concurrency &amp; Sync</span>
+            <h3 data-i18n="deep3Title">Single-Process SQLite WAL + Event Replay</h3>
+            <div class="deep-body">
+              <p data-i18n="deep3P1">Ticket mutations and domain events commit atomically inside BEGIN IMMEDIATE transactions with a partial UNIQUE index locking one active ticket per window. Reconnecting WebSocket panels send lastEventId to catch up losslessly.</p>
+            </div>
+          </article>
+
+          <article class="deep-card">
+            <span class="deep-tag" data-i18n="deep4Tag">Internationalization</span>
+            <h3 data-i18n="deep4Title">Built-In EN / 繁體中文 (HK) / RU i18n</h3>
+            <div class="deep-body">
+              <p data-i18n="deep4P1">Zero-dependency tri-lingual engine synchronizes UI panels, default medical catalogs, printed thermal slips, calibration sheets, and Web Speech API voices via localStorage or ?lang= query parameters.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="qsTitle">Quick Start &amp; Local Demo Accounts</h2>
+          <p data-i18n="qsSub">Clone, build, and launch all 5 panels on a single Node.js 22+ process in under 60 seconds.</p>
+        </div>
+
+        <div class="quickstart-grid">
+          <div class="code-shell">
+            <div class="code-bar">
+              <span data-i18n="qsBar">Shell · Local Production Build</span>
+              <span class="copy">
+                <button type="button" class="copy-button" command="--copy" commandfor="quickstart-code" aria-label="Copy Quick Start shell commands" data-i18n-aria="copyAria">
+                  <svg class="icon-copy" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+                  <svg class="icon-check" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span data-i18n="copyLabel">Copy</span>
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+            <pre tabindex="0"><code id="quickstart-code">git clone https://github.com/Lordruku/clinic-queue.git
+cd clinic-queue
+npm install
+npm run build
+npm test
+# Serves all 5 panels on http://localhost:3000 (/kiosk?lang=zh-HK, /display, /operator, /admin, /desk)
+npm start</code></pre>
+          </div>
+
+          <div class="table-wrap">
+            <table class="demo-table">
+              <caption data-i18n="tableCaption">Auto-Seeded Local Demo Credentials (Empty DATA_DIR)</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="thUser">Username</th>
+                  <th scope="col" data-i18n="thPass">Password</th>
+                  <th scope="col" data-i18n="thRole">Role</th>
+                  <th scope="col" data-i18n="thScope">Assigned Scope</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>admin</code></td>
+                  <td><code>admin123</code></td>
+                  <td>admin</td>
+                  <td data-i18n="scopeAdmin">Full system &amp; analytics</td>
+                </tr>
+                <tr>
+                  <td><code>operator1</code></td>
+                  <td><code>operator123</code></td>
+                  <td>operator</td>
+                  <td data-i18n="scopeOp1">Window 1 · General Intake</td>
+                </tr>
+                <tr>
+                  <td><code>operator2</code></td>
+                  <td><code>operator123</code></td>
+                  <td>operator</td>
+                  <td data-i18n="scopeOp2">Window 2 · Express &amp; Certificates</td>
+                </tr>
+                <tr>
+                  <td><code>desk1</code></td>
+                  <td><code>desk123</code></td>
+                  <td>operator</td>
+                  <td><code>desk.issue</code> + <code>desk.priority</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="author" class="section section-alt">
+      <div class="wrap">
+        <div class="author-card">
+          <div>
+            <h2 data-i18n="authorTitle">Dmitrii Alekhin</h2>
+          </div>
+          <div class="cta-row" style="margin: 0;">
+            <a class="btn btn-primary" href="mailto:DmitryAlekhinUS@gmail.com" data-i18n="authorEmail">Email Dmitrii</a>
+            <a class="btn" href="https://github.com/Lordruku/clinic-queue" target="_blank" rel="noopener noreferrer" data-i18n="authorGithub">GitHub Repository</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span data-i18n="footerLeft">ClinicQueue · MIT License · © 2026 Dmitrii Alekhin</span>
+      <span data-i18n="footerRight">Built with Fastify 5, React 19, TypeScript, SQLite WAL &amp; WebSocket</span>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
